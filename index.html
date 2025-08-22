@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artes do Ro</title>
+    <style>
+        /* Importa as fontes do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300&display=swap');
+
+        /* Estilos gerais do corpo da página */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: #f0eadd; /* Um tom de fundo mais quente e artístico */
+        }
+
+        /* Pseudo-elemento para a imagem de fundo com opacidade */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('fundo.jpg'); /* Sua imagem de fundo aqui */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* Estilização do cabeçalho */
+        .header {
+            padding: 25px 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-bottom: 2px solid #dcdcdc;
+            text-align: center;
+        }
+
+        .title-container {
+            display: inline-block; /* Permite que o container se ajuste ao conteúdo */
+            position: relative;
+        }
+
+        /* Título principal "Artes do Ro" */
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5em; /* Fonte maior */
+            margin: 0;
+            color: #FFD700; /* Amarelo dourado */
+            /* Contorno preto sutil */
+            text-shadow:
+                -1px -1px 0 #000,
+                 1px -1px 0 #000,
+                -1px  1px 0 #000,
+                 1px  1px 0 #000;
+        }
+
+        /* Estilo do link do Instagram */
+        .instagram-link {
+            font-size: 1em; /* Fonte menor */
+            font-weight: 300;
+            text-decoration: none;
+            color: #555; /* Cor mais suave */
+            position: absolute;
+            right: 5px;  /* Alinhado à direita do container do título */
+            bottom: 15px; /* Posicionado mais para baixo */
+            transition: color 0.3s;
+        }
+
+        .instagram-link:hover {
+            color: #000;
+        }
+
+        /* Estilo da galeria de artes */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            padding: 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Contêiner da moldura */
+        .art-frame {
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Sombra mais pronunciada */
+            border-radius: 4px;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        /* Efeito de elevação ao passar o mouse na moldura */
+        .art-frame:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Caixa da imagem dentro da moldura para o efeito de zoom */
+        .image-container {
+            overflow: hidden; /* Esconde o excesso da imagem ao ampliar */
+            background-color: #f9f9f9;
+        }
+
+        /* Imagem da arte */
+        .art-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.4s ease; /* Transição suave para o zoom */
+        }
+
+        /* Efeito de zoom na imagem ao passar o mouse na moldura */
+        .art-frame:hover img {
+            transform: scale(1.15); /* Amplia a imagem */
+        }
+
+        /* Media query para telas menores (celulares) */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 3.5em;
+            }
+
+            .instagram-link {
+                font-size: 0.9em;
+                bottom: 8px;
+            }
+
+            .gallery {
+                padding: 20px;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="title-container">
+            <h1>Artes do Ro</h1>
+            <a href="https://www.instagram.com/rodesenha" target="_blank" class="instagram-link">@rodesenha</a>
+        </div>
+    </header>
+
+    <main class="gallery">
+        </main>
+
+    <script>
+        const gallery = document.querySelector('.gallery');
+        const totalArtes = 20;
+
+        // Loop para criar as 20 artes com moldura
+        for (let i = 1; i <= totalArtes; i++) {
+            const imageName = `arte${i}.jpg`;
+
+            // Cria a moldura
+            const artFrame = document.createElement('div');
+            artFrame.classList.add('art-frame');
+
+            // Cria o contêiner da imagem
+            const imageContainer = document.createElement('div');
+            imageContainer.classList.add('image-container');
+
+            // Cria a imagem da arte
+            const artImage = document.createElement('img');
+            artImage.src = imageName;
+            artImage.alt = `Arte ${i}`;
+
+            // Monta a estrutura: imagem dentro do contêiner, que está dentro da moldura
+            imageContainer.appendChild(artImage);
+            artFrame.appendChild(imageContainer);
+            gallery.appendChild(artFrame);
+        }
+    </script>
+
+</body>
+</html>
